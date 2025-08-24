@@ -1,0 +1,259 @@
+# SecureVault .gitignore
+# ======================
+
+# 🔑 Security & Sensitive Data
+# ============================
+encryption_key.bin          # AES encryption key - NEVER commit!
+*.key                        # Any key files
+*.pem                        # SSL certificates
+*.crt                        # Certificate files
+.env                         # Environment variables
+.env.local                   # Local environment overrides
+config.ini                   # Configuration files with secrets
+secrets.txt                  # Any secrets files
+
+# 📂 User Data & Storage
+# ======================
+storage/                     # Encrypted user files directory
+uploads/                     # Upload directories
+logs/                        # Security audit logs
+*.log                        # Log files
+access_log.json             # User access logs
+audit_*.json                # Audit files
+
+# 🧠 Machine Learning
+# ===================
+model/*.pkl                  # Trained models (optional - keep if needed for deployment)
+*.joblib                     # Joblib model files
+training_data_*.csv         # Private training datasets
+*.h5                        # Keras/TensorFlow models
+*.pt                        # PyTorch models
+*.onnx                      # ONNX models
+
+# 🐍 Python
+# ==========
+__pycache__/                # Python bytecode cache
+*.py[cod]                   # Python compiled files
+*$py.class                  # More Python compiled files
+*.so                        # Shared libraries
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# 🌐 Virtual Environments
+# =======================
+venv/                       # Virtual environment
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/                      # Alternative venv names
+.ENV/
+.env/
+Pipfile.lock               # Pipenv lock file (optional)
+
+# 🛠️ IDEs & Editors
+# ==================
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Atom
+.atom/
+
+# 💻 Operating Systems
+# ====================
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.AppleDouble
+.LSOverride
+Icon
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.nfs*
+
+# 🌐 Web Development
+# ==================
+node_modules/               # Node.js modules (if using npm)
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json          # npm lock file (if using npm)
+yarn.lock                  # Yarn lock file (if using yarn)
+
+# 📦 Databases
+# =============
+*.db                       # SQLite databases
+*.sqlite                   # SQLite files
+*.sqlite3                  # SQLite3 files
+
+# 🗂️ Temporary & Cache Files
+# ===========================
+*.tmp                      # Temporary files
+*.temp                     # Temporary files
+*.cache                    # Cache files
+*.pid                      # Process ID files
+*.seed                     # Seed files
+*.pid.lock                 # Lock files
+
+# 🔧 Development & Testing
+# ========================
+.pytest_cache/             # Pytest cache
+.mypy_cache/               # MyPy cache
+.dmypy.json                # MyPy daemon
+dmypy.json
+.pyre/                     # Pyre type checker
+
+# Flask specific
+instance/                  # Flask instance folder
+.webassets-cache          # Flask-Assets cache
+
+# 📊 Data Science & ML
+# ====================
+.ipynb_checkpoints/        # Jupyter notebook checkpoints
+*.ipynb                    # Jupyter notebooks (optional - exclude if contains sensitive data)
+.spyderproject             # Spyder project files
+.spyproject                # Spyder project files
+
+# 🐳 Docker
+# ==========
+.dockerignore             # Docker ignore file
+Dockerfile.dev            # Development Dockerfile
+docker-compose.override.yml # Docker Compose overrides
+
+# 📈 Monitoring & Analytics
+# =========================
+*.pid                     # Process IDs
+monitoring/               # Monitoring data
+metrics/                  # Metrics data
+analytics/               # Analytics data
+
+# 🚀 Deployment
+# ==============
+.terraform/               # Terraform files
+*.tfstate                 # Terraform state
+*.tfstate.*               # Terraform state backups
+.terraform.lock.hcl       # Terraform lock file
+
+# Heroku
+.heroku/
+
+# AWS
+.aws/
+*.pem
+
+# 📝 Documentation
+# =================
+docs/_build/              # Sphinx documentation builds
+site/                     # MkDocs site builds
+
+# 🎯 Project Specific
+# ===================
+# Add any specific files for your SecureVault project
+test_files/               # Test file directories
+sample_data/              # Sample data that shouldn't be committed
+backup/                   # Backup directories
+old/                      # Old file directories
+archive/                  # Archive directories
+debug/                    # Debug output directories
+
+# User uploaded test files
+*.txt                     # Text files (adjust if needed)
+*.pdf                     # PDF files (adjust if needed)
+*.jpg                     # Image files (adjust if needed)
+*.png                     # Image files (adjust if needed)
+*.gif                     # Image files (adjust if needed)
+*.mp4                     # Video files (adjust if needed)
+*.zip                     # Archive files (adjust if needed)
+
+# Temporary development files
+test_*                    # Test prefixed files
+debug_*                   # Debug prefixed files
+temp_*                    # Temp prefixed files
+
+# Performance profiling
+*.prof                    # Profiling outputs
+*.profile                 # Performance profiles
+
+# 🏁 End of .gitignore
+# ====================
+# Remember to review and adjust based on your specific needs!
+# Some files (like trained models) might need to be committed for deployment.
+# Always verify sensitive data is properly excluded before committing!
+
+/venv

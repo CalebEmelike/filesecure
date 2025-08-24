@@ -1,0 +1,22 @@
+# Web framework
+Flask==3.0.3
+Flask-Cors==4.0.1
+
+# Encryption & Security
+cryptography==42.0.5
+
+# Machine Learning
+scikit-learn
+numpy
+pandas
+joblib
+
+# Logging & Monitoring
+loguru==0.7.2
+
+# Utilities
+requests==2.32.3
+
+# Optional (for Jupyter/Colab work, testing, visualization)
+matplotlib==3.9.2
+# jupyter==1.0.0

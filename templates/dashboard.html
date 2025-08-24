@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}File Dashboard - SecureVault{% endblock %}
+
+{% block content %}
+<div class="content-card">
+  <div class="text-center mb-4">
+    <div class="feature-icon mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+      <i class="fas fa-folder-open"></i>
+    </div>
+    <h2 class="mb-2">File Dashboard</h2>
+    <p class="text-muted">Manage and access all your securely stored files</p>
+  </div>
+
+  {% if not user_id %}
+  <!-- User ID Input Form -->
+  <div class="form-container">
+    <form method="POST" id="dashboardForm">
+      <div class="form-group">
+        <label for="user_id" class="form-label">
+          <i class="fas fa-user me-2"></i>Enter Your User ID
+        </label>
+        <input type="text" 
+               name="user_id" 
+               id="user_id"
+               class="form-control" 
+               placeholder="Enter your user identifier to view your files"
+               required>
+        <small class="text-muted">Enter the same User ID you used when uploading files</small>
+      </div>
+      
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg">
+          <i class="fas fa-search me-2"></i>
+          View My Files
+        </button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if user_id %}
+  <!-- File Dashboard -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="mb-1">Files for User: <span class="text-primary">{{ user_id }}</span></h3>
+      <p class="text-muted mb-0">{{ files|length }} file(s) found</p>
+    </div>
+    <div>
+      <a href="/dashboard" class="btn btn-outline-secondary">
+        <i class="fas fa-user-edit me-1"></i>Change User
+      </a>
+    </div>
+  </div>
+
+  {% if files %}
+  <!-- Files Table -->
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead class="table-light">
+        <tr>
+          <th><i class="fas fa-file me-1"></i>Filename</th>
+          <th><i class="fas fa-calendar me-1"></i>Upload Date</th>
+          <th><i class="fas fa-hdd me-1"></i>File Size</th>
+          <th><i class="fas fa-shield-alt me-1"></i>Status</th>
+          <th><i class="fas fa-download me-1"></i>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for file in files %}
+        <tr>
+          <td>
+            <div class="d-flex align-items-center">
+              <i class="fas fa-file-alt me-2 text-primary"></i>
+              <span class="fw-medium">{{ file.filename }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="text-muted">{{ file.upload_time|datetime_format if file.upload_time else 'Unknown' }}</span>
+          </td>
+          <td>
+            <span class="badge bg-light text-dark">{{ file.file_size|file_size_format }}</span>
+          </td>
+          <td>
+            <span class="badge bg-success">
+              <i class="fas fa-lock me-1"></i>Encrypted
+            </span>
+          </td>
+          <td>
+            <a href="/dashboard/download/{{ user_id }}/{{ file.filename }}" 
+               class="btn btn-sm btn-primary download-btn" 
+               data-filename="{{ file.filename }}">
+              <i class="fas fa-download me-1"></i>Download
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- File Statistics -->
+  <div class="row mt-4">
+    <div class="col-md-3">
+      <div class="stat-card text-center">
+        <div class="stat-value">{{ files|length }}</div>
+        <div class="stat-label">Total Files</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card text-center">
+        <div class="stat-value">{{ files|sum(attribute='file_size')|file_size_format }}</div>
+        <div class="stat-label">Total Storage</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card text-center">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Encrypted</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card text-center">
+        <div class="stat-value">{{ files|selectattr('upload_time')|list|length }}</div>
+        <div class="stat-label">Recent Files</div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <!-- No Files Found -->
+  <div class="text-center py-5">
+    <div class="mb-4">
+      <i class="fas fa-folder-open" style="font-size: 4rem; color: var(--gray-400);"></i>
+    </div>
+    <h4 class="text-muted mb-3">No files found</h4>
+    <p class="text-muted mb-4">
+      No files have been uploaded with the User ID "<strong>{{ user_id }}</strong>".
+      <br>Try uploading some files first or check your User ID.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="/upload" class="btn btn-primary">
+        <i class="fas fa-upload me-2"></i>Upload Files
+      </a>
+      <a href="/dashboard" class="btn btn-outline-secondary">
+        <i class="fas fa-redo me-2"></i>Try Different User ID
+      </a>
+    </div>
+  </div>
+  {% endif %}
+  {% endif %}
+</div>
+
+{% if user_id and files %}
+<div class="content-card" style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe);">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h4 class="mb-2">
+        <i class="fas fa-info-circle me-2"></i>Dashboard Features
+      </h4>
+      <ul class="list-unstyled mb-0">
+        <li class="mb-1"><i class="fas fa-check text-success me-2"></i>One-click secure downloads</li>
+        <li class="mb-1"><i class="fas fa-check text-success me-2"></i>Real-time threat detection on each download</li>
+        <li class="mb-1"><i class="fas fa-check text-success me-2"></i>Automatic file organization by User ID</li>
+        <li><i class="fas fa-check text-success me-2"></i>Complete audit trail and access logging</li>
+      </ul>
+    </div>
+    <div class="col-md-4 text-end">
+      <a href="/upload" class="btn btn-success">
+        <i class="fas fa-plus me-2"></i>Upload More Files
+      </a>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Add click animation for download buttons
+  document.querySelectorAll('.download-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const filename = this.dataset.filename;
+      
+      // Visual feedback
+      const originalText = this.innerHTML;
+      this.innerHTML = '<span class="loading"></span> Downloading...';
+      this.disabled = true;
+      
+      // Reset button after delay (download will happen anyway)
+      setTimeout(() => {
+        this.innerHTML = originalText;
+        this.disabled = false;
+      }, 2000);
+      
+      // Show notification
+      const notification = document.createElement('div');
+      notification.className = 'alert alert-info position-fixed';
+      notification.style.cssText = 'top: 20px; right: 20px; z-index: 1050; min-width: 300px;';
+      notification.innerHTML = `
+        <div class="d-flex align-items-center">
+          <div class="spinner-border spinner-border-sm me-3" role="status"></div>
+          <div>
+            <strong>Downloading ${filename}</strong>
+            <div class="small text-muted">Running security verification...</div>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Remove notification after delay
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.remove();
+        }
+      }, 3000);
+    });
+  });
+});
+</script>
+
+<!-- Custom Jinja2 Filters -->
+{% set ns = namespace(found=false) %}
+{% if not ns.found %}
+<script>
+// Add custom formatting functions
+window.formatFileSize = function(bytes) {
+  if (bytes === 0) return '0 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+};
+
+window.formatDateTime = function(isoString) {
+  if (!isoString) return 'Unknown';
+  const date = new Date(isoString);
+  return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+};
+</script>
+{% set ns.found = true %}
+{% endif %}
+{% endblock %}

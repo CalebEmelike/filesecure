@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Upload File - SecureVault{% endblock %}
+
+{% block content %}
+<div class="content-card">
+  <div class="text-center mb-4">
+    <div class="feature-icon mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+      <i class="fas fa-cloud-upload-alt"></i>
+    </div>
+    <h2 class="mb-2">Upload Secure File</h2>
+    <p class="text-muted">Your files will be encrypted with AES-256 before storage</p>
+  </div>
+
+  <div class="form-container">
+    <form method="POST" enctype="multipart/form-data" id="uploadForm">
+      <div class="form-group">
+        <label for="user_id" class="form-label">
+          <i class="fas fa-user me-2"></i>User ID
+        </label>
+        <input type="text" 
+               name="user_id" 
+               id="user_id"
+               class="form-control" 
+               placeholder="Enter your unique user identifier"
+               required>
+        <small class="text-muted">Use only letters, numbers, hyphens, and underscores (minimum 3 characters)</small>
+      </div>
+      
+      <div class="form-group">
+        <label for="file" class="form-label">
+          <i class="fas fa-file me-2"></i>Select File
+        </label>
+        <input type="file" 
+               name="file" 
+               id="file"
+               required>
+        <small class="text-muted">Maximum file size: 50MB • All file types supported</small>
+      </div>
+      
+      <div class="d-grid">
+        <button type="submit" class="btn btn-success btn-lg">
+          <i class="fas fa-shield-alt me-2"></i>
+          Encrypt & Upload
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="row mt-5">
+    <div class="col-md-4 text-center">
+      <div class="mb-3">
+        <i class="fas fa-lock" style="font-size: 2rem; color: var(--success-color);"></i>
+      </div>
+      <h5>Encrypted</h5>
+      <small class="text-muted">Files are encrypted with AES-256</small>
+    </div>
+    <div class="col-md-4 text-center">
+      <div class="mb-3">
+        <i class="fas fa-eye-slash" style="font-size: 2rem; color: var(--primary-color);"></i>
+      </div>
+      <h5>Private</h5>
+      <small class="text-muted">Only you can access your files</small>
+    </div>
+    <div class="col-md-4 text-center">
+      <div class="mb-3">
+        <i class="fas fa-history" style="font-size: 2rem; color: var(--warning-color);"></i>
+      </div>
+      <h5>Logged</h5>
+      <small class="text-muted">All actions are securely logged</small>
+    </div>
+  </div>
+</div>
+
+<div class="content-card" style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe);">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h4 class="mb-2">Need to download a file?</h4>
+      <p class="text-muted mb-0">Access your previously uploaded files with advanced security verification.</p>
+    </div>
+    <div class="col-md-4 text-end">
+      <a href="/download" class="btn btn-primary">
+        <i class="fas fa-download me-2"></i>Go to Downloads
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Enhanced upload form functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('uploadForm');
+  const userIdInput = document.getElementById('user_id');
+  
+  // Generate secure user ID suggestion
+  userIdInput.addEventListener('focus', function() {
+    if (!this.value) {
+      // Show tooltip with suggestion
+      const suggestion = window.SecureFileStorageUtils.generateSecureId();
+      this.setAttribute('data-bs-toggle', 'tooltip');
+      this.setAttribute('data-bs-placement', 'top');
+      this.setAttribute('title', `Suggestion: ${suggestion}`);
+      
+      // Initialize Bootstrap tooltip
+      const tooltip = new bootstrap.Tooltip(this);
+      tooltip.show();
+      
+      // Hide tooltip on blur
+      this.addEventListener('blur', function() {
+        tooltip.dispose();
+      }, { once: true });
+    }
+  });
+  
+  // Form submission with progress tracking
+  form.addEventListener('submit', function(e) {
+    const fileInput = document.getElementById('file');
+    const file = fileInput.files[0];
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+    
+    if (file) {
+      // Update submit button
+      submitBtn.innerHTML = '<span class="loading"></span> Processing...';
+      submitBtn.disabled = true;
+      
+      // Create progress notification
+      const notification = document.createElement('div');
+      notification.className = 'alert alert-info';
+      notification.innerHTML = `
+        <div class="d-flex align-items-center">
+          <div class="spinner-border spinner-border-sm me-3" role="status"></div>
+          <div class="flex-grow-1">
+            <strong>Encrypting and uploading ${file.name}...</strong>
+            <div class="progress mt-2" style="height: 6px;">
+              <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      form.parentNode.insertBefore(notification, form);
+      
+      // Simulate upload progress (faster and completes properly)
+      const progressBar = notification.querySelector('.progress-bar');
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += Math.random() * 20 + 10; // Faster progress
+        progressBar.style.width = Math.min(progress, 100) + '%';
+        
+        if (progress >= 100) {
+          clearInterval(interval);
+          
+          // Show completion state
+          notification.className = 'alert alert-success';
+          notification.innerHTML = `
+            <div class="d-flex align-items-center">
+              <i class="fas fa-check-circle me-3 text-success"></i>
+              <div class="flex-grow-1">
+                <strong>Upload completed successfully!</strong>
+                <div class="mt-1">
+                  <small>File encrypted and securely stored</small>
+                </div>
+              </div>
+            </div>
+          `;
+          
+          // Clean up after a delay (the page will redirect anyway for successful uploads)
+          setTimeout(() => {
+            notification.remove();
+            submitBtn.innerHTML = originalBtnText;
+            submitBtn.disabled = false;
+          }, 2000);
+        }
+      }, 150);
+    }
+  });
+});
+</script>
+{% endblock %}

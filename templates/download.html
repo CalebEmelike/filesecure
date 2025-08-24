@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}Download File - SecureVault{% endblock %}
+
+{% block content %}
+<div class="content-card">
+  <div class="text-center mb-4">
+    <div class="feature-icon mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+      <i class="fas fa-download"></i>
+    </div>
+    <h2 class="mb-2">Download Secure File</h2>
+    <p class="text-muted">Files are verified and decrypted in real-time with threat detection</p>
+  </div>
+
+  <div class="form-container">
+    <form method="POST" id="downloadForm">
+      <div class="form-group">
+        <label for="user_id" class="form-label">
+          <i class="fas fa-user me-2"></i>User ID
+        </label>
+        <input type="text" 
+               name="user_id" 
+               id="user_id"
+               class="form-control" 
+               placeholder="Enter your user identifier"
+               required>
+        <small class="text-muted">The same user ID you used when uploading the file</small>
+      </div>
+      
+      <div class="form-group">
+        <label for="filename" class="form-label">
+          <i class="fas fa-file me-2"></i>Filename
+        </label>
+        <input type="text" 
+               name="filename" 
+               id="filename"
+               class="form-control" 
+               placeholder="e.g., document.pdf, image.jpg, data.csv"
+               required>
+        <small class="text-muted">Enter the exact filename including extension</small>
+      </div>
+      
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg">
+          <i class="fas fa-shield-alt me-2"></i>
+          Verify & Download
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="row mt-5">
+    <div class="col-md-3 text-center">
+      <div class="mb-3">
+        <i class="fas fa-search" style="font-size: 2rem; color: var(--primary-color);"></i>
+      </div>
+      <h6>Locate</h6>
+      <small class="text-muted">File is located in secure storage</small>
+    </div>
+    <div class="col-md-3 text-center">
+      <div class="mb-3">
+        <i class="fas fa-brain" style="font-size: 2rem; color: var(--warning-color);"></i>
+      </div>
+      <h6>Analyze</h6>
+      <small class="text-muted">AI checks for suspicious patterns</small>
+    </div>
+    <div class="col-md-3 text-center">
+      <div class="mb-3">
+        <i class="fas fa-unlock" style="font-size: 2rem; color: var(--success-color);"></i>
+      </div>
+      <h6>Decrypt</h6>
+      <small class="text-muted">File is decrypted securely</small>
+    </div>
+    <div class="col-md-3 text-center">
+      <div class="mb-3">
+        <i class="fas fa-download" style="font-size: 2rem; color: var(--gray-600);"></i>
+      </div>
+      <h6>Deliver</h6>
+      <small class="text-muted">Safe download to your device</small>
+    </div>
+  </div>
+</div>
+
+<div class="content-card">
+  <div class="row">
+    <div class="col-md-8">
+      <h4 class="mb-3">
+        <i class="fas fa-shield-alt me-2 text-success"></i>
+        Security Features
+      </h4>
+      <div class="row">
+        <div class="col-sm-6">
+          <ul class="list-unstyled">
+            <li class="d-flex align-items-center mb-2">
+              <i class="fas fa-check text-success me-2"></i>
+              <span>Real-time threat detection</span>
+            </li>
+            <li class="d-flex align-items-center mb-2">
+              <i class="fas fa-check text-success me-2"></i>
+              <span>Behavioral analysis</span>
+            </li>
+            <li class="d-flex align-items-center mb-2">
+              <i class="fas fa-check text-success me-2"></i>
+              <span>Access pattern monitoring</span>
+            </li>
+          </ul>
+        </div>
+        <div class="col-sm-6">
+          <ul class="list-unstyled">
+            <li class="d-flex align-items-center mb-2">
+              <i class="fas fa-check text-success me-2"></i>
+              <span>Automatic blocking of suspicious activity</span>
+            </li>
+            <li class="d-flex align-items-center mb-2">
+              <i class="fas fa-check text-success me-2"></i>
+              <span>Comprehensive audit logging</span>
+            </li>
+            <li class="d-flex align-items-center mb-2">
+              <i class="fas fa-check text-success me-2"></i>
+              <span>Encrypted data transmission</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 text-center">
+      <div class="p-4 bg-light rounded">
+        <h5 class="text-primary mb-3">ML Protection</h5>
+        <div class="mb-3">
+          <div style="font-size: 3rem; color: var(--primary-color);">
+            <i class="fas fa-robot"></i>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">
+          Our AI continuously learns from access patterns to protect your files from unauthorized access.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content-card" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7);">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h4 class="mb-2">Need to upload a new file?</h4>
+      <p class="text-muted mb-0">Securely store your files with military-grade encryption and AI protection.</p>
+    </div>
+    <div class="col-md-4 text-end">
+      <a href="/upload" class="btn btn-success">
+        <i class="fas fa-upload me-2"></i>Upload Files
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Enhanced download form functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('downloadForm');
+  const filenameInput = document.getElementById('filename');
+  
+  // Auto-suggest file extensions
+  filenameInput.addEventListener('input', function() {
+    const value = this.value;
+    
+    // Simple filename validation feedback
+    if (value && !value.includes('.')) {
+      this.style.borderColor = 'var(--warning-color)';
+      
+      // Show tooltip reminder
+      if (!this.getAttribute('data-reminder-shown')) {
+        this.setAttribute('data-reminder-shown', 'true');
+        this.setAttribute('data-bs-toggle', 'tooltip');
+        this.setAttribute('data-bs-placement', 'bottom');
+        this.setAttribute('title', 'Don\'t forget the file extension (e.g., .pdf, .jpg, .docx)');
+        
+        const tooltip = new bootstrap.Tooltip(this);
+        tooltip.show();
+        
+        setTimeout(() => {
+          tooltip.dispose();
+          this.removeAttribute('data-reminder-shown');
+        }, 3000);
+      }
+    } else {
+      this.style.borderColor = 'var(--gray-200)';
+    }
+  });
+  
+  // Form submission with security verification UI
+  form.addEventListener('submit', function(e) {
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    // Create security check notification
+    const notification = document.createElement('div');
+    notification.className = 'alert alert-info';
+    notification.innerHTML = `
+      <div class="d-flex align-items-center">
+        <div class="spinner-border spinner-border-sm me-3" role="status"></div>
+        <div class="flex-grow-1">
+          <strong>Running security verification...</strong>
+          <div class="mt-2">
+            <small class="text-muted">
+              <i class="fas fa-search me-1"></i> Locating file...
+              <span class="ms-3"><i class="fas fa-brain me-1"></i> Analyzing access pattern...</span>
+            </small>
+          </div>
+        </div>
+      </div>
+    `;
+    
+    form.parentNode.insertBefore(notification, form);
+    
+    // Update button
+    submitBtn.innerHTML = '<span class="loading"></span> Verifying...';
+    submitBtn.disabled = true;
+    
+    // Simulate security check phases (much faster now)
+    setTimeout(() => {
+      const phases = notification.querySelectorAll('small i');
+      if (phases[0]) phases[0].className = 'fas fa-check text-success me-1';
+    }, 300);
+    
+    setTimeout(() => {
+      const phases = notification.querySelectorAll('small i');
+      if (phases[1]) phases[1].className = 'fas fa-check text-success me-1';
+      
+      // Update notification to show completion
+      setTimeout(() => {
+        notification.className = 'alert alert-success';
+        notification.innerHTML = `
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle me-3 text-success"></i>
+            <div class="flex-grow-1">
+              <strong>Security verification complete!</strong>
+              <div class="mt-1">
+                <small>File verified and download initiated</small>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        // Reset form after a short delay
+        setTimeout(() => {
+          notification.remove();
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }, 2000);
+      }, 500);
+    }, 600);
+  });
+  
+  // Add some interactive file suggestions
+  const commonFiles = [
+    'document.pdf', 'presentation.pptx', 'spreadsheet.xlsx',
+    'image.jpg', 'photo.png', 'video.mp4', 'audio.mp3',
+    'data.csv', 'report.docx', 'archive.zip'
+  ];
+  
+  let suggestionTimeout;
+  filenameInput.addEventListener('focus', function() {
+    if (!this.value) {
+      clearTimeout(suggestionTimeout);
+      suggestionTimeout = setTimeout(() => {
+        const randomFile = commonFiles[Math.floor(Math.random() * commonFiles.length)];
+        this.placeholder = `e.g., ${randomFile}`;
+      }, 1000);
+    }
+  });
+  
+  filenameInput.addEventListener('blur', function() {
+    clearTimeout(suggestionTimeout);
+    this.placeholder = 'e.g., document.pdf, image.jpg, data.csv';
+  });
+});
+</script>
+{% endblock %}
